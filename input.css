@@ -684,3 +684,8 @@ article:has(.card-link) .suite-go { position: relative; z-index: 2; }
 .hn-compact .hn-right { transform: translate(-50%, -50%) translateX(96px) rotate(7deg); }
 :is(.card:hover, .card:focus-within, .feature.is-live) .hn-compact .hn-left { transform: translate(-50%, -50%) translateX(-108px) rotate(-9deg); }
 :is(.card:hover, .card:focus-within, .feature.is-live) .hn-compact .hn-right { transform: translate(-50%, -50%) translateX(108px) rotate(9deg); }
+
+/* Impact strip under the hero: a few numbers from my resume */
+.impact-num { font-family: theme('fontFamily.display'); font-size: 34px; line-height: 1.05; font-weight: 700; color: var(--accent); letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+.impact-label { margin-top: 8px; font-size: 15px; line-height: 1.4; color: var(--muted); }
+@media (min-width: 768px) { .impact-num { font-size: 40px; } }
