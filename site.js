@@ -109,12 +109,18 @@ function setUpSuite(reduceMotion) {
 
   show(0);
 
-  // Count the stats up once they come into view
+  // Count the stats up once they come into view. The real number stays in the page until the stats
+  // start to scroll in, so anything that reads the page before then (a screen reader, a link preview,
+  // a page scan) sees the real count instead of 0.
   const counters = [...suite.querySelectorAll('[data-count]')];
-  if (!reduceMotion && counters.length) {
-    counters.forEach((c) => { c.textContent = '0'; });
+  const stats = suite.querySelector('.suite-stats');
+  if (!reduceMotion && counters.length && stats) {
+    let reset = false;
     const countObserver = new IntersectionObserver((entries) => {
-      if (!entries[0].isIntersecting) return;
+      const e = entries[0];
+      if (!e.isIntersecting) return;
+      if (!reset) { reset = true; counters.forEach((c) => { c.textContent = '0'; }); }
+      if (e.intersectionRatio < 0.6) return;
       countObserver.disconnect();
       counters.forEach((c) => {
         const end = Number(c.dataset.count);
@@ -122,8 +128,8 @@ function setUpSuite(reduceMotion) {
         const step = () => { c.textContent = String(++n); if (n < end) setTimeout(step, 520 / end); };
         setTimeout(step, 150);
       });
-    }, { threshold: 0.6 });
-    countObserver.observe(suite.querySelector('.suite-stats'));
+    }, { threshold: [0, 0.6] });
+    countObserver.observe(stats);
   }
 
   if (reduceMotion) return;
