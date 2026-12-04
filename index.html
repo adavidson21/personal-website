@@ -32,7 +32,7 @@
   <link rel="preload" href="brand/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <script src="brand/theme.js?v=53283d49"></script>
   <link rel="stylesheet" href="brand/tokens.css?v=a08b3088">
-  <link rel="stylesheet" href="site.css?v=3a82a9ff">
+  <link rel="stylesheet" href="site.css?v=bc62835e">
   <script src="site.js?v=d48288c9"></script>
 </head>
 <body class="font-sans text-lg ">
@@ -260,8 +260,8 @@
         </svg>
       </div>
       <!-- Workshop, the suite: a little window you can click through, like Workshop's own app rail (site.js).
-           Each app shows a real screenshot (images/workshop/), taken with a made-up team and Workshop's synthetic example workspace, no real data.
-           Without JS the rail is hidden and every app is listed one after another. -->
+           The first panel shows Workshop used from Claude; the others are real screenshots (images/workshop/), taken with a made-up team and Workshop's synthetic example workspace, no real data.
+           Without JS the rail is hidden and every panel is listed one after another. -->
       <div class="suite soft-card p-5 pt-8 md:p-10" data-suite>
         <div class="grid md:grid-cols-12 gap-8 md:gap-12 items-center mb-10">
           <div class="md:col-span-7">
@@ -270,7 +270,7 @@
               <span class="live-badge live-badge-inline"><i></i>Live</span>
             </h3>
             <p class="text-muted text-lg leading-relaxed">
-              Where I run my day as an engineering manager. Seven apps share one sidebar, one design, one command palette and one list of people, and Needs you in the top bar collects everything waiting on me. AI helps with summaries and drafts, using the models your team already approves. No Workshop server, no accounts, and your data never goes anywhere you haven't vetted.
+              My private record as an engineering manager, and the memory I give Claude. Tasks, 1:1 notes, wins and feedback, goals, roadmaps and what I know about our products live as plain files on my own laptop. Claude reads them through Workshop's MCP server, and its skills prep my 1:1s, draft my weekly status and write my standup. No accounts, no Workshop server, and notes about people stay off limits until I turn them on.
             </p>
             <div class="suite-cta">
               <a href="https://workshop.alexisdavidson.org/" class="suite-open">Open Workshop<svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4"/></svg></a>
@@ -279,7 +279,7 @@
             </div>
           </div>
           <dl class="suite-stats md:col-span-5">
-            <div><dt>Apps</dt><dd data-count="7">7</dd></div>
+            <div><dt>Tools for Claude</dt><dd data-count="14">14</dd></div>
             <div><dt>Accounts needed</dt><dd>0</dd></div>
           </dl>
         </div>
@@ -291,109 +291,107 @@
             <span class="suite-hint">Click around</span>
           </div>
           <div class="suite-body">
-            <div class="suite-rail" role="tablist" aria-label="Apps in Workshop" aria-orientation="vertical">
-              <button type="button" class="suite-tab" role="tab" id="tab-docket" aria-controls="app-docket" aria-selected="true">
+            <div class="suite-rail" role="tablist" aria-label="Workshop" aria-orientation="vertical">
+              <button type="button" class="suite-tab" role="tab" id="tab-claude" aria-controls="app-claude" aria-selected="true">
+                <svg width="18" height="18" class="ico" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 2.5v3.5M11.5 2.5v3.5"/><path d="M4.5 6h9v2.5a4.5 4.5 0 0 1-9 0z"/><path d="M9 13v2.5"/></svg>
+                <span class="suite-name"><b>In Claude</b><small>Skills and tools</small></span><span class="tick" aria-hidden="true"><i></i></span>
+              </button>
+              <button type="button" class="suite-tab" role="tab" id="tab-tasks" aria-controls="app-tasks" aria-selected="false" tabindex="-1">
                 <svg width="18" height="18" class="ico" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="12" height="12" rx="2.5"/><path d="M6.2 9.2 8.1 11l3.8-4"/></svg>
-                <span class="suite-name"><b>Docket</b><small>Tasks</small></span><span class="tick" aria-hidden="true"><i></i></span>
+                <span class="suite-name"><b>Tasks</b><small>What to do next</small></span><span class="tick" aria-hidden="true"><i></i></span>
               </button>
-              <button type="button" class="suite-tab" role="tab" id="tab-loom" aria-controls="app-loom" aria-selected="false" tabindex="-1">
-                <svg width="18" height="18" class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.75" y="3.75" width="4" height="12.5" rx="1"/><rect x="8" y="3.75" width="4" height="8.5" rx="1"/><rect x="13.25" y="3.75" width="4" height="5" rx="1"/></svg>
-                <span class="suite-name"><b>Loom</b><small>AI builds</small></span><span class="tick" aria-hidden="true"><i></i></span>
-              </button>
-              <button type="button" class="suite-tab" role="tab" id="tab-chat" aria-controls="app-chat" aria-selected="false" tabindex="-1">
-                <svg width="18" height="18" class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4.5h12a1.5 1.5 0 0 1 1.5 1.5v7a1.5 1.5 0 0 1-1.5 1.5H9l-3.5 3v-3H4A1.5 1.5 0 0 1 2.5 13V6A1.5 1.5 0 0 1 4 4.5Z"/><path d="M6.5 8.5h7M6.5 11h4.5"/></svg>
-                <span class="suite-name"><b>Chat</b><small>AI coding chat</small></span><span class="tick" aria-hidden="true"><i></i></span>
-              </button>
-              <button type="button" class="suite-tab" role="tab" id="tab-rapport" aria-controls="app-rapport" aria-selected="false" tabindex="-1">
+              <button type="button" class="suite-tab" role="tab" id="tab-people" aria-controls="app-people" aria-selected="false" tabindex="-1">
                 <svg width="18" height="18" class="ico" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 2.5h9v13l-2.25-1.5L9 15.5 6.75 14 4.5 15.5z"/><path d="M7 6.5h4M7 9.5h3"/></svg>
-                <span class="suite-name"><b>Rapport</b><small>1:1s and reviews</small></span><span class="tick" aria-hidden="true"><i></i></span>
+                <span class="suite-name"><b>People</b><small>1:1s and reviews</small></span><span class="tick" aria-hidden="true"><i></i></span>
               </button>
-              <button type="button" class="suite-tab" role="tab" id="tab-runway" aria-controls="app-runway" aria-selected="false" tabindex="-1">
+              <button type="button" class="suite-tab" role="tab" id="tab-roadmaps" aria-controls="app-roadmaps" aria-selected="false" tabindex="-1">
                 <svg width="18" height="18" class="ico" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h6M6 9h7M4.5 13h5"/><path d="M15 3v12" stroke-dasharray="1.5 2"/></svg>
-                <span class="suite-name"><b>Runway</b><small>Roadmaps</small></span><span class="tick" aria-hidden="true"><i></i></span>
+                <span class="suite-name"><b>Roadmaps</b><small>Plans on a timeline</small></span><span class="tick" aria-hidden="true"><i></i></span>
               </button>
-              <button type="button" class="suite-tab" role="tab" id="tab-folio" aria-controls="app-folio" aria-selected="false" tabindex="-1">
+              <button type="button" class="suite-tab" role="tab" id="tab-notes" aria-controls="app-notes" aria-selected="false" tabindex="-1">
                 <svg width="18" height="18" class="ico" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2.5h6l3 3v10H5z"/><path d="M11 2.5v3h3M7.5 9h4M7.5 12h3"/></svg>
-                <span class="suite-name"><b>Folio</b><small>Notes</small></span><span class="tick" aria-hidden="true"><i></i></span>
+                <span class="suite-name"><b>Notes</b><small>Plain Markdown</small></span><span class="tick" aria-hidden="true"><i></i></span>
               </button>
             </div>
 
             <div class="suite-stage">
 
-              <!-- Docket: tasks get sorted, two become today's picks -->
-              <div class="suite-panel is-active" id="app-docket" role="tabpanel" aria-labelledby="tab-docket" tabindex="0" data-path="#/prioritizer">
-                <figure class="suite-shot"><img src="images/workshop/docket.webp" width="1344" height="840" loading="lazy" decoding="async" alt="Docket's Today view with tasks up next, today's picks and who I'm waiting on"></figure>
+              <!-- In Claude: a 1:1 prep run, the way it looks in Claude Code (made-up team) -->
+              <div class="suite-panel is-active" id="app-claude" role="tabpanel" aria-labelledby="tab-claude" tabindex="0" data-path="">
+                <figure class="suite-shot suite-claude" role="img" aria-label="Claude Code running Workshop's 1:1 prep skill for Sam: it reads Sam's page and last 1:1 note from Workshop, then lists wins, follow-ups and questions">
+                  <div class="sc-body" aria-hidden="true">
+                    <p class="sc-head">Claude Code <span>~/work</span></p>
+                    <p class="sc-line"><b>&gt;</b> prep my 1:1 with Sam</p>
+                    <p class="sc-tool">workshop: person (Sam Rivera)</p>
+                    <p class="sc-tool">workshop: one_on_one_notes</p>
+                    <p class="sc-h">Wins to recognize</p>
+                    <p class="sc-line">- Led the payments webhook redesign; failed charges down 40%.</p>
+                    <p class="sc-h">Follow-ups from last time</p>
+                    <p class="sc-line">- Send promo packet feedback (last 1:1)</p>
+                    <p class="sc-line">- Security review of the export API (waiting on Sam)</p>
+                    <p class="sc-h">3 questions</p>
+                    <p class="sc-line">- What would make leading a cross-team project feel doable?</p>
+                    <p class="sc-note"># read from files on this laptop; Workshop uploads nothing</p>
+                  </div>
+                </figure>
+                <div class="suite-copy">
+                  <p class="suite-kicker">Your record, in Claude</p>
+                  <h4>In Claude</h4>
+                  <p>Claude desktop and Claude Code are where I talk to AI now, so Workshop meets me there. One plugin adds Workshop's tools and three skills: 1:1 prep, weekly status and standup. When I ask Claude to prep my 1:1 with Sam, it reads Sam's page, the last 1:1 note and what we owe each other, then drafts talking points. It can add a task or log a win too, and opencode gets the same tools.</p>
+                  <div class="suite-links">
+                    <a href="https://github.com/adavidson21/workshop/blob/main/docs/manager-mcp.md" class="suite-go">How it works<svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4"/></svg></a>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Tasks: tasks get sorted, two become today's picks -->
+              <div class="suite-panel" id="app-tasks" role="tabpanel" aria-labelledby="tab-tasks" tabindex="0" data-path="#/tasks">
+                <figure class="suite-shot"><img src="images/workshop/docket.webp" width="1344" height="840" loading="lazy" decoding="async" alt="Tasks' Today view with tasks up next, today's picks and who I'm waiting on"></figure>
                 <div class="suite-copy">
                   <p class="suite-kicker">What to work on next</p>
-                  <h4>Docket</h4>
-                  <p>Workshop opens here every morning. I rate each task by value and effort, Docket suggests what to work on next, and I pick a few for today. It also tracks what I'm waiting on from others, and helps me wrap up the day at the end.</p>
+                  <h4>Tasks</h4>
+                  <p>Workshop opens here every morning. I rate each task by value and effort, Tasks suggests what to work on next, and I pick a few for today. It tracks what I'm waiting on from others, and its Agents tab follows work handed to AI coding agents.</p>
                   <div class="suite-links">
-                    <a href="https://workshop.alexisdavidson.org/#/docket" class="suite-go">Open Docket<svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4"/></svg></a>
+                    <a href="https://workshop.alexisdavidson.org/#/tasks" class="suite-go">Open Tasks<svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4"/></svg></a>
                   </div>
                 </div>
               </div>
 
-              <!-- Loom: work moves along the floor, stopping only where a person is needed -->
-              <div class="suite-panel" id="app-loom" role="tabpanel" aria-labelledby="tab-loom" tabindex="0" data-path="#/slate">
-                <figure class="suite-shot"><img src="images/workshop/loom.webp" width="1344" height="840" loading="lazy" decoding="async" alt="Loom's floor with work items moving through planning, building, testing, review and publish stations"></figure>
-                <div class="suite-copy">
-                  <p class="suite-kicker">AI helpers, supervised</p>
-                  <h4>Loom</h4>
-                  <p>I drop in a story, an error log or a question, and Tandem's AI helpers carry it along a line of stations: plan, build, test, review and publish. A card only stops when it needs me, to approve a plan, answer a question or say it can ship. Nothing is pushed or merged until a person says yes.</p>
-                  <div class="suite-links">
-                    <a href="https://workshop.alexisdavidson.org/#/loom" class="suite-go">Open Loom<svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4"/></svg></a>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Chat: a coding conversation that asks before it runs anything -->
-              <div class="suite-panel" id="app-chat" role="tabpanel" aria-labelledby="tab-chat" tabindex="0" data-path="#/chat">
-                <figure class="suite-shot"><img src="images/workshop/chat.webp" width="1344" height="840" loading="lazy" decoding="async" alt="Chat with a question about a bug, the AI's answer, and a prompt asking permission to run the tests"></figure>
-                <div class="suite-copy">
-                  <p class="suite-kicker">Ask about the code</p>
-                  <h4>Chat</h4>
-                  <p>A cleaner screen for talking to AI coding agents about my repos, with any model my team allows. It shows the files they read and the changes they make, and asks before running a command. A terminal, the changed files and a second chat sit right beside it.</p>
-                  <div class="suite-links">
-                    <a href="https://workshop.alexisdavidson.org/#/chat" class="suite-go">Open Chat<svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4"/></svg></a>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Rapport: a person's page fills with wins and 1:1 prep -->
-              <div class="suite-panel" id="app-rapport" role="tabpanel" aria-labelledby="tab-rapport" tabindex="0" data-path="#/receipts">
-                <figure class="suite-shot"><img src="images/workshop/rapport.webp" width="1344" height="840" loading="lazy" decoding="async" alt="Rapport's page for one person with 1:1 prep: open items, what I'm waiting on and new wins"></figure>
+              <!-- People: a person's page fills with wins and 1:1 prep -->
+              <div class="suite-panel" id="app-people" role="tabpanel" aria-labelledby="tab-people" tabindex="0" data-path="#/people">
+                <figure class="suite-shot"><img src="images/workshop/rapport.webp" width="1344" height="840" loading="lazy" decoding="async" alt="A person's page with 1:1 prep: open items, what I'm waiting on and new wins"></figure>
                 <div class="suite-copy">
                   <p class="suite-kicker">Receipts, 1:1s and goals</p>
-                  <h4>Rapport</h4>
-                  <p>My private notebook about the people I work with. I log wins and feedback as they happen, and each person's page preps the next 1:1 with what changed since last time. It also tracks goals and helps when review season arrives. It started out as TaskLedger, an older phone app of mine.</p>
+                  <h4>People</h4>
+                  <p>My private notebook about the people I work with. I log wins and feedback as they happen, and each person's page preps the next 1:1 with what changed since last time. It tracks goals and helps when review season arrives. Concerns never leave it, not even for Claude.</p>
                   <div class="suite-links">
-                    <a href="https://workshop.alexisdavidson.org/#/rapport" class="suite-go">Open Rapport<svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4"/></svg></a>
+                    <a href="https://workshop.alexisdavidson.org/#/people" class="suite-go">Open People<svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4"/></svg></a>
                   </div>
                 </div>
               </div>
 
-              <!-- Runway: an outline turns into bars on a timeline -->
-              <div class="suite-panel" id="app-runway" role="tabpanel" aria-labelledby="tab-runway" tabindex="0" data-path="#/runway">
-                <figure class="suite-shot"><img src="images/workshop/runway.webp" width="1344" height="840" loading="lazy" decoding="async" alt="Runway's outline beside a timeline of a platform roadmap with lanes for search, reliability and developer experience"></figure>
+              <!-- Roadmaps: an outline turns into bars on a timeline -->
+              <div class="suite-panel" id="app-roadmaps" role="tabpanel" aria-labelledby="tab-roadmaps" tabindex="0" data-path="#/roadmaps">
+                <figure class="suite-shot"><img src="images/workshop/runway.webp" width="1344" height="840" loading="lazy" decoding="async" alt="An outline beside a timeline of a platform roadmap with lanes for search, reliability and developer experience"></figure>
                 <div class="suite-copy">
                   <p class="suite-kicker">Team and project roadmaps</p>
-                  <h4>Runway</h4>
-                  <p>I type an outline, one item per line, and Runway turns it into a timeline. Dragging a bar changes its dates, and I can export an image or Markdown when someone asks for the roadmap slide.</p>
+                  <h4>Roadmaps</h4>
+                  <p>I type an outline, one item per line, and Roadmaps turns it into a timeline. Dragging a bar changes its dates, and Claude can read it when I ask what is at risk this month.</p>
                   <div class="suite-links">
-                    <a href="https://workshop.alexisdavidson.org/#/runway" class="suite-go">Open Runway<svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4"/></svg></a>
+                    <a href="https://workshop.alexisdavidson.org/#/roadmaps" class="suite-go">Open Roadmaps<svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4"/></svg></a>
                   </div>
                 </div>
               </div>
 
-              <!-- Folio: two notes link up, a diagram draws itself -->
-              <div class="suite-panel" id="app-folio" role="tabpanel" aria-labelledby="tab-folio" tabindex="0" data-path="#/notes">
-                <figure class="suite-shot"><img src="images/workshop/folio.webp" width="1344" height="840" loading="lazy" decoding="async" alt="Folio showing a Q1 planning note with a diagram, an outline, backlinks and tags"></figure>
+              <!-- Notes: two notes link up, a diagram draws itself -->
+              <div class="suite-panel" id="app-notes" role="tabpanel" aria-labelledby="tab-notes" tabindex="0" data-path="#/notes">
+                <figure class="suite-shot"><img src="images/workshop/folio.webp" width="1344" height="840" loading="lazy" decoding="async" alt="A Q1 planning note with a diagram, an outline, backlinks and tags"></figure>
                 <div class="suite-copy">
                   <p class="suite-kicker">A notebook in plain files</p>
-                  <h4>Folio</h4>
-                  <p>My notes, organized like a paper notebook with sections across the top and pages down the side. It handles links, backlinks and diagrams, and each day starts with a note holding my plan. Everything is plain Markdown, so it opens in any editor and pastes cleanly into the company wiki.</p>
+                  <h4>Notes</h4>
+                  <p>My notes and the team's product knowledge, in plain Markdown that opens in any editor. Each day starts with a note holding my plan, and product notes tell Claude how our systems work before it answers.</p>
                   <div class="suite-links">
-                    <a href="https://workshop.alexisdavidson.org/#/folio" class="suite-go">Open Folio<svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4"/></svg></a>
+                    <a href="https://workshop.alexisdavidson.org/#/notes" class="suite-go">Open Notes<svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4"/></svg></a>
                   </div>
                 </div>
               </div>
@@ -428,7 +426,7 @@
             <p class="suite-kicker">AI helpers that wait for you</p>
             <h3 class="font-display text-[28px] font-bold text-ink mb-2 tracking-tight">Tandem</h3>
             <p class="text-muted text-base leading-relaxed">
-              The open source setup behind Loom. It gives opencode a small team of AI agents that scope the work, write code in small steps and take a first pass at pull requests. They pause for a person's approval at every important step. Each step is spelled out as an explicit procedure, so slower, cheaper models do good work too. It runs on any model you connect to opencode, hosted or local.
+              The open source setup behind Workshop's Agents tab. It gives opencode a small team of AI agents that scope the work, write code in small steps and take a first pass at pull requests. They pause for a person's approval at every important step. Each step is spelled out as an explicit procedure, so slower, cheaper models do good work too. It runs on any model you connect to opencode, hosted or local.
             </p>
             <div class="suite-links mt-auto">
               <a href="https://github.com/adavidson21/eng-agents" class="suite-go">View on GitHub<svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4"/></svg></a>
