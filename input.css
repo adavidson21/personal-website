@@ -338,6 +338,28 @@ a:focus-visible {
 .suite-shot img { display: block; width: 100%; height: auto; transition: transform .6s cubic-bezier(0.16, 1, 0.3, 1); transform-origin: top left; }
 .suite-panel.is-active .suite-shot img { animation: suite-shot-in .7s cubic-bezier(0.16, 1, 0.3, 1) both; }
 @keyframes suite-shot-in { from { transform: scale(1.03); } to { transform: none; } }
+/* In Claude: a 1:1 prep run drawn in HTML, the shape of a Claude Code session (dark in both themes, like .pv-term) */
+.suite-claude { background: #211A1D; border-color: #3A2F33; display: flex; }
+.suite-claude .sc-body { flex: 1; padding: 16px 18px; font: 12.5px/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: #EDE6E8; overflow: hidden; }
+.suite-claude p { margin: 0; overflow-wrap: anywhere; }
+.suite-claude .sc-head { margin-bottom: 8px; padding-bottom: 8px; border-bottom: 1px solid #3A2F33; color: #E59AAE; font-weight: 500; }
+.suite-claude .sc-head span { color: #9C8F94; font-weight: 400; }
+.suite-claude b { color: #D8B26E; font-weight: 500; }
+.suite-claude .sc-tool { color: #9C8F94; padding-left: 14px; }
+.suite-claude .sc-tool::before { content: "\2192  "; }
+.suite-claude .sc-h { margin-top: 8px; color: #E59AAE; font-weight: 600; }
+.suite-claude .sc-note { margin-top: 10px; color: #9FC2A8; }
+.suite-panel.is-active .suite-claude p { animation: pt-in .35s ease-out both; }
+.suite-panel.is-active .suite-claude p:nth-child(n+3) { animation-delay: .15s; }
+.suite-panel.is-active .suite-claude p:nth-child(n+5) { animation-delay: .35s; }
+.suite-panel.is-active .suite-claude p:nth-child(n+7) { animation-delay: .55s; }
+.suite-panel.is-active .suite-claude p:nth-child(n+10) { animation-delay: .75s; }
+@media (min-width: 768px) {
+  .suite-claude { aspect-ratio: 1344 / 840; }
+  .suite-claude .sc-body { padding: 22px 26px; font-size: 13.5px; }
+  .suite-claude p { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}
+@media (prefers-reduced-motion: reduce) { .suite-panel.is-active .suite-claude p { animation: none; } }
 .suite-panel .art-panel { border-radius: 14px; background-color: var(--surface); transition: background-color .3s ease; }
 .suite-panel.is-active .art-panel { background-color: var(--t-panel-hover); }
 .suite-kicker { font-size: 15px; font-weight: 700; line-height: 1.4; color: var(--accent); margin-bottom: 4px; }
